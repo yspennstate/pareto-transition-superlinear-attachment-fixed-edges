@@ -1,0 +1,379 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={The Pareto transition for sequential superlinear attachment with fixed edge count},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Sharp condensation phase transition q(p-1) > 1 for superlinear preferential attachment with Pareto fitness and fixed out-degree m}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title[Pareto transition in superlinear attachment]{The Pareto transition for sequential superlinear attachment with fixed edge count}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{05C80, 60J80, 60K35}
+\keywords{Preferential attachment, superlinear reinforcement, Pareto fitness, condensation, Crump--Mode--Jagers embedding, record decomposition}
+
+\begin{document}
+
+\begin{abstract}
+Consider sequential preferential attachment with replacement and immediate degree updates in which each arriving vertex sends a fixed number $m \ge 1$ of edges to existing vertices, selecting a vertex of received degree $d$ and fitness $w$ with weight $w(d + 1)^p$, where $p > 1$. For independent Pareto fitnesses $\PP(W > x) = x^{-q}$ ($x \ge 1$, $q > 0$), we prove that almost surely a unique vertex attains infinite limiting received degree if and only if $q(p - 1) > 1$. When $q(p - 1) \le 1$, every fixed vertex has finite limiting received degree, while the maximum degree and every maximizing vertex label diverge to infinity. The phase boundary is independent of $m$ and extends to arbitrary fixed degree offsets $w(d + a)^p$ ($a \ge 1$), resolving Open Problem~8 of Aletti et al.\ (2023) including the critical line $q(p - 1) = 1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, model, and main result}\label{sec:intro}
+
+Start with a single root vertex $1$ of received degree $0$. For each $n \ge 2$, arriving vertex $n$ chooses $m \in \NN$ endpoints in $\{1, \dots, n - 1\}$ sequentially and with replacement, updating the chosen vertex's received degree immediately after each choice. Conditional on the current received degrees $(D_u)_{u < n}$ and fitnesses $(W_u)_{u < n}$, the probability of attaching to $v \in \{1, \dots, n - 1\}$ is
+\begin{equation}\label{eq:kernel}
+\frac{W_v (D_v + 1)^p}{\sum_{u < n} W_u (D_u + 1)^p},
+\end{equation}
+where $p > 1$ is a fixed superlinear reinforcement exponent. After completing all $m$ choices, vertex $n$ becomes eligible to receive edges, and its independent Pareto fitness $W_n$ is drawn from
+\begin{equation}\label{eq:pareto}
+\PP(W_v > x) = x^{-q} \qquad (x \ge 1), \qquad q > 0.
+\end{equation}
+Let $D_v(n)$ denote the received degree of vertex $v$ after $n$ vertices have arrived, and set $D_v(\infty) = \lim_{n \to \infty} D_v(n) \in \{0, 1, \dots, \infty\}$.
+
+\begin{theorem}[Exact Pareto phase transition for arbitrary fixed $m$]\label{thm:main}
+For every fixed integer $m \ge 1$, every $p > 1$, and every $q > 0$, the following dichotomy holds almost surely:
+\begin{enumerate}
+\item If $q(p - 1) > 1$, then exactly one vertex $v \in \NN$ satisfies $D_v(\infty) = \infty$.
+\item If $q(p - 1) \le 1$, then $D_v(\infty) < \infty$ for every vertex $v \in \NN$; moreover,
+\[
+M_n := \max_{1 \le v \le n} D_v(n) \longrightarrow \infty \qquad \text{and} \qquad L_n \longrightarrow \infty
+\]
+for every choice of maximizing label $L_n \in \operatorname{argmax}_{1 \le v \le n} D_v(n)$.
+\end{enumerate}
+The same phase boundary holds when $(d + 1)^p$ in~\eqref{eq:kernel} is replaced by $(d + a)^p$ for any fixed $a \ge 1$ (with a possibly different root offset $a_0 \ge 1$), including the total-degree convention $w(k + 1)^p = w(D + m + 1)^p$ ($a = m + 1, a_0 = 1$).
+\end{theorem}
+
+The workshop collection of Aletti et al.~\cite[Section~3.1, Open Problem~8, contributed by B.~Lodewijks]{Aletti2023} explicitly asks for the condensation phase transition when $m \ge 2$. In the tree case $m = 1$, Iyer and Lodewijks~\cite[Theorem~3.16, Table~1, and Proposition~4.3]{IL2023} established a unique infinite-degree vertex for $q(p - 1) > 1$ and finite limiting degrees for $q(p - 1) < 1$ (taking $g(w) = w$, $h(w) = w/2$, and $s(k) = (k + 1)^p - 1/2$ on $w \ge 1$), leaving equality $q(p - 1) = 1$ open; Lodewijks~\cite[Proposition~3.2 and Theorem~2.5]{Lodewijks2026} extended the record method for explosive Crump--Mode--Jagers (CMJ) tree embeddings. Building on that exponential-clock and conservative-segment record framework~\cite{IL2023,Lodewijks2026}, our contribution handles arbitrary fixed $m \ge 2$ via a birth-suppression embedding inside the full potential Ulam--Harris genealogy—allowing record finiteness to be proved on the full independently marked potential tree before history-dependent deletion—and resolves the exact boundary $q(p - 1) = 1$ directly from the Pareto tail.
+
+Intuitively, why is the phase boundary $q(p - 1) = 1$ completely unaffected by $m$? In the continuous-time exponential-clock embedding, each vertex $u$ accumulates its hits in a finite personal lifetime $L_u = S_u / W_u$ (where $S_u = \sum_{j \ge 1} Z_{u, j} / j^p < \infty$ because $p > 1$), exploding at $\sigma(u) = B(u) + L_u$. Birth suppression activates a new vertex only at every $m$-th global hit, which slows chronological vertex arrival by a constant factor $m$ without changing the personal clock tail $\sum_{j > m n} j^{-p} \asymp n^{1-p}$. A newly born vertex $n$ overtakes a putative hub whenever its fresh lifetime $L_n$ beats the hub's remaining time $\asymp n^{1-p}$, an event of probability $\PP(L_n < c n^{1-p}) \asymp n^{-q(p-1)}$: this sum diverges by Borel--Cantelli precisely when $q(p - 1) \le 1$, killing condensation, whereas for $q(p - 1) > 1$ the full potential genealogy produces only finitely many explosion-time records before the accumulation time $T$, forcing a unique vertex to attain $T$.
+
+Figure~\ref{fig:phase} displays the exact phase diagram. Section~\ref{sec:embedding} constructs the birth-suppression embedding and proves basic clock facts. Section~\ref{sec:universal} establishes two parameter-free lemmas showing $M_n \to \infty$ and $T = \inf_{u \text{ retained}} \sigma(u)$. Section~\ref{sec:nostar} proves absence of infinite-degree vertices for $q(p - 1) \le 1$. Section~\ref{sec:star} proves uniqueness and existence of the infinite-degree vertex for $q(p - 1) > 1$ via disjoint-primitive record segments. Section~\ref{sec:offset} extends the proof to general degree offsets, and Section~\ref{sec:checks} presents an exact finite kernel, a closed-form inverse moment at $p = 2$, verification results, and open questions.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_phase_diagram_pareto.pdf}
+\caption{Exact Pareto phase diagram for all fixed $m \ge 1$ under sequential attachment with replacement and immediate degree updates. (a) Regions in $(p, q)$ space separated by $q = 1/(p - 1)$, with the critical curve belonging to the finite-degree escaping-leader phase. (b) Resolution near $\theta = q(p - 1) = 1$. Markers indicate the $(p, q)$ verification grids.}
+\label{fig:phase}
+\end{figure}
+
+\section{Potential genealogy and birth suppression}\label{sec:embedding}
+
+Let $\U = \bigcup_{h \ge 0} \NN^h$ be the full Ulam--Harris tree of potential addresses with root $\varnothing$. Attach to each address $u \in \U$ an independent Pareto fitness $W_u$ satisfying~\eqref{eq:pareto} and independent unit exponential clocks $Z_{u, j} \sim \operatorname{Exp}(1)$ ($j \ge 1$), all mutually independent. Define
+\begin{equation}\label{eq:personal}
+X_{u, j} = \frac{Z_{u, j}}{W_u j^p}, \qquad P_j(u) = \sum_{i = 1}^j X_{u, i}, \qquad P(u) = \sum_{i \ge 1} X_{u, i},
+\end{equation}
+and set $B(\varnothing) = 0$, $B(u j) = B(u) + P_j(u)$, and $\sigma(u) = B(u) + P(u)$. Since $\EE[\sum_{j \ge 1} Z_{u, j} / j^p] = \zeta(p) < \infty$, every personal lifetime $P(u)$ is finite and positive almost surely.
+
+Construct the \emph{retained} process inductively as follows. Start by retaining the root $\varnothing$ at time $t_0 = 0$; every retained vertex runs its personal hit clocks continuously from its birth time. At the $r$-th chronological hit among all currently retained vertices (occurring at time $t_r$, say as the $j$-th hit of retained vertex $u$), retain the potential child $u j$ if $m$ divides $r$, and suppress $u j$ (along with its entire potential subtree) otherwise. Suppressed vertices never run clocks. At every finite step $r$, only finitely many vertices are retained, so the next event exists and all finite event times $t_1 < t_2 < \cdots$ are strictly distinct almost surely. Set $T = \lim_{r \to \infty} t_r$.
+
+\begin{lemma}[Exact birth-suppression coupling]\label{lem:coupling}
+The retained endpoint process follows the discrete transition kernel~\eqref{eq:kernel}, activating one fresh independent vertex (with chronological label $n$) at time $t_{m(n-1)}$ after every $m$ endpoint events. Each retained vertex $u$ has activation time equal to its potential birth time $B(u)$, and the retained addresses form an ancestry-closed subset of $\U$.
+\end{lemma}
+
+\begin{proof}
+A retained vertex $u$ with $d$ completed hits waits for its next hit at exponential rate $W_u (d + 1)^p$. By memorylessness of exponential clocks, the competing-clock race reproduces~\eqref{eq:kernel} with immediate degree updates after every hit. When $m$ divides $r$, the retained child $u j$ is chosen solely from past hit times, without inspecting $(W_{u j}, (Z_{u j, i})_{i \ge 1})$, so its fitness and clocks are independent of the history. Induction over $r \ge 1$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Accumulation time and uniqueness of infinite degree]\label{lem:clockfacts}
+Almost surely $0 < T < \infty$, and every retained vertex $u$ satisfies
+\begin{equation}\label{eq:Tbound}
+T \le \sigma(u), \qquad D_u(\infty) = \infty \iff \sigma(u) = T.
+\end{equation}
+Moreover, the explosion times $\{\sigma(u) : u \in \U\}$ are pairwise distinct almost surely, so at most one retained vertex can have infinite limiting degree.
+\end{lemma}
+
+\begin{proof}
+Because $t_1 > 0$ and the root cannot experience infinitely many hits strictly before $T$ unless $T \ge \sigma(\varnothing)$ (which would mean infinitely many events occurred in finite time $\sigma(\varnothing) < T$, contradicting $T = \lim_r t_r$), we have $0 < T \le \sigma(\varnothing) < \infty$. The same argument gives $T \le \sigma(u)$ for every retained $u$. Since every scheduled hit strictly before $T$ is eventually executed, $D_u(\infty) = \infty$ if and only if all hit times $B(u) + P_j(u)$ lie below $T$, which is equivalent to $\sigma(u) \le T$ and hence to $\sigma(u) = T$.
+
+For distinct $u, v \in \U$, choose one—say $v$—that is not an ancestor of $u$. Conditioning on all primitives except $Z_{v, 1}$ fixes $\sigma(u)$ and $B(v)$ while adding the continuous random variable $Z_{v, 1} / W_v$ to $\sigma(v)$, so $\PP(\sigma(u) = \sigma(v)) = 0$. Taking a countable union over pairs in $\U$ proves pairwise distinctness and uniqueness.
+\end{proof}
+
+\section{Universal bounds for all parameters}\label{sec:universal}
+
+\begin{lemma}[Finiteness of moderate births]\label{lem:moderate}
+Fix $K \in \NN$ and $t < \infty$. Almost surely, only finitely many addresses $u \in \U$ with all entries at most $K$ satisfy $B(u) \le t$.
+\end{lemma}
+
+\begin{proof}
+Set $\phi(\lambda) = \EE[e^{-\lambda Z / W}]$ where $Z \sim \operatorname{Exp}(1)$ is independent of $W$. Because $Z / W > 0$ almost surely, $\phi(\lambda) \to 0$ as $\lambda \to \infty$ by dominated convergence; choose $\lambda > 0$ such that $K \phi(\lambda) < 1$. For an address $u$ of length $h$, its birth time $B(u)$ is the sum of $h$ independent ancestral waiting times, each stochastically larger than $Z / W$. By exponential Markov's inequality, $\PP(B(u) \le t) \le e^{\lambda t} \phi(\lambda)^h$. Summing over the $K^h$ addresses of length $h$ with entries in $\{1, \dots, K\}$ bounds the expected count by $e^{\lambda t} / (1 - K \phi(\lambda)) < \infty$. Intersecting over integer $K, t \ge 1$ yields the almost-sure statement for all finite $t$.
+\end{proof}
+
+\begin{lemma}[Divergence of maximum degree and infimum identity]\label{lem:infimum}
+For every $p > 1$, $q > 0$, and fixed $m \ge 1$, almost surely $M_n \to \infty$ and
+\begin{equation}\label{eq:infimum}
+T = \inf_{u \text{ retained}} \sigma(u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If all received degrees remained bounded by $K$, every retained address would have all entries at most $K$ while being born before $T < \infty$, contradicting Lemma~\ref{lem:moderate} since infinitely many vertices are retained. Hence $M_n \to \infty$ almost surely.
+
+For each $K \ge 1$, let $\tau_K$ be the first global endpoint time at which some retained vertex $U_K$ reaches received degree $K$ ($\tau_K < T$ almost surely). Immediately after this hit, the unused clocks $(Z_{U_K, j})_{j > K}$ are independent of the observed history and of $W_{U_K} \ge 1$. Hence
+\begin{equation}\label{eq:stopmean}
+\EE\bigl[\sigma(U_K) - \tau_K \;\big|\; \text{history through hit } \tau_K\bigr] = \frac{\mu_K}{W_{U_K}} \le \mu_K := \sum_{j > K} j^{-p} \le \frac{K^{1 - p}}{p - 1}.
+\end{equation}
+Setting $H = \inf_{u \text{ retained}} \sigma(u)$, Lemma~\ref{lem:clockfacts} gives $H \ge T$, while $H \le \sigma(U_K)$ and $\tau_K < T$ give $\PP(H - T > \varepsilon) \le \PP(\sigma(U_K) - \tau_K > \varepsilon) \le \mu_K / \varepsilon \to 0$ as $K \to \infty$. Letting $\varepsilon \downarrow 0$ along rationals proves~\eqref{eq:infimum}.
+\end{proof}
+
+\section{Absence of condensation at or below the boundary}\label{sec:nostar}
+
+For i.i.d.\ $Z_j \sim \operatorname{Exp}(1)$, write $R_N = \sum_{j > N} Z_j / j^p$. By the strong law of large numbers, $S_n := \sum_{j \le n} (Z_j - 1) = o(n)$ almost surely; summation by parts,
+\[
+\sum_{j > N} (Z_j - 1) j^{-p} = -S_N (N + 1)^{-p} + \sum_{j > N} S_j \bigl(j^{-p} - (j + 1)^{-p}\bigr) = o(N^{1 - p}),
+\]
+together with $\sum_{j > N} j^{-p} \sim N^{1 - p}/(p - 1)$, proves the weighted-tail strong law
+\begin{equation}\label{eq:tailslln}
+R_N \sim \frac{N^{1 - p}}{p - 1} \qquad \text{almost surely } (N \to \infty).
+\end{equation}
+
+Let $S = \sum_{j \ge 1} Z_j / j^p$ and $L = S / W$ (with independent $W$ from~\eqref{eq:pareto}). Then
+\begin{equation}\label{eq:lifetimecdf}
+F(t) := \PP(L < t) = \EE\bigl[\min\{1,\, (t / S)^q\}\bigr] \qquad (t > 0).
+\end{equation}
+For any $s > 0$, choosing an integer $r > s$ gives $S \ge r^{-p} \sum_{j = 1}^r Z_j$, whence
+\[
+\EE[S^{-s}] \le r^{p s} \frac{\Gamma(r - s)}{\Gamma(r)} < \infty.
+\]
+By dominated convergence, $F(t) \sim \kappa_{p, q} t^q$ as $t \downarrow 0$, where $\kappa_{p, q} = \EE[S^{-q}] \in (0, \infty)$.
+
+\begin{proposition}[No infinite-degree vertex for $q(p - 1) \le 1$]\label{prop:nohub}
+If $q(p - 1) \le 1$, then almost surely $D_v(\infty) < \infty$ for every vertex $v \in \NN$, and consequently $M_n \to \infty$ and $L_n \to \infty$.
+\end{proposition}
+
+\begin{proof}
+Work with chronological labels $n \ge 1$. By deferred sampling (Lemma~\ref{lem:coupling}), the personal lifetimes $L_n = P(n)$ of newly activated chronological vertices are i.i.d.\ with distribution~\eqref{eq:lifetimecdf}. For every deterministic rational $c > 0$, since $F(c n^{1-p}) \sim \kappa_{p, q} c^q n^{-q(p-1)}$ and $q(p - 1) \le 1$, we have $\sum_{n \ge 1} \PP(L_n < c n^{1 - p}) = \infty$. By the second Borel--Cantelli lemma, $L_n < c n^{1 - p}$ occurs infinitely often almost surely (simultaneously for all positive rationals $c$).
+
+Now suppose a fixed vertex $v$ satisfies $D_v(\infty) = \infty$, so $\sigma(v) = T$. At the activation time $b_n = t_{m(n - 1)}$ of vertex $n > v$, vertex $v$ has received degree $d \le m(n - 1)$. Discarding its partially elapsed $(d + 1)$-st clock leaves only the complete remaining increments $j \ge d + 2$, giving
+\begin{equation}\label{eq:residuallower}
+T - b_n \ge \frac{1}{W_v} \sum_{j \ge d + 2} \frac{Z_{v, j}}{j^p} \ge \frac{1}{W_v} R^{(v)}_{m(n - 1) + 1}.
+\end{equation}
+By~\eqref{eq:tailslln} (intersected over all $v \in \NN$), for all sufficiently large $n$,
+\begin{equation}\label{eq:randomconst}
+T - b_n \ge c_v n^{1 - p}, \qquad c_v := \frac{m^{1 - p}}{2(p - 1) W_v} > 0.
+\end{equation}
+Picking a positive rational $c < c_v$, infinitely many labels $n$ satisfy $L_n < c n^{1 - p} \le T - b_n$, i.e., $\sigma(n) = b_n + L_n < T$, contradicting~\eqref{eq:Tbound}. Thus almost surely every $D_v(\infty) < \infty$. Since $M_n \to \infty$ (Lemma~\ref{lem:infimum}) while every finite set of labels has bounded limiting degrees, every maximizing label $L_n$ must eventually leave every finite set, so $L_n \to \infty$.
+\end{proof}
+
+\section{Condensation above the boundary}\label{sec:star}
+
+Assume now that $q(p - 1) > 1$. We prove a record-finiteness bound on the \emph{full} independently marked potential genealogy $\U$, completely independent of birth suppression (adapting the conservative-segment method of~\cite[Proposition~4.3]{IL2023} and~\cite[Proposition~3.2]{Lodewijks2026} with explicit disjoint-primitive independence).
+
+Choose parameters satisfying
+\begin{equation}\label{eq:params}
+\frac{1}{p - 1} < s < q, \qquad r \in \NN,\; r > s, \qquad c = \frac{p - 1}{4}, \qquad \lambda_n = c n^{p - 1}, \qquad C = \sqrt{e},
+\end{equation}
+and define $\ell_j(\lambda) = \EE[e^{-\lambda P_j}]$, $Y_n = \sum_{i > n} Z_i / i^p$, $b_n = \ell_n(\lambda_n)$, and $A_n = \sum_{j = 1}^n \ell_j(\lambda_n)$.
+
+\begin{lemma}[Tail MGF and Laplace decay]\label{lem:laplace}
+For all $n \ge 2 c$, $\EE[e^{\lambda_n Y_n}] \le C = \sqrt{e}$. Moreover, $\sum_{n \ge 1} b_n < \infty$ and $A_n \to 0$; explicitly, for $n \ge r$ and any $0 < \delta < \min(q, 1)$,
+\begin{equation}\label{eq:bAbounds}
+b_n \le D n^{-(p - 1) s}, \qquad A_n \le (r - 1) D_0 n^{-(p - 1) \delta} + D n^{1 - (p - 1) s},
+\end{equation}
+where $D = (s/e)^s c^{-s} \frac{q}{q - s} r^{p s} \frac{\Gamma(r - s)}{\Gamma(r)}$ and $D_0 = (\delta/e)^\delta c^{-\delta} \frac{q}{q - \delta} \Gamma(1 - \delta)$.
+\end{lemma}
+
+\begin{proof}
+For $i > n \ge 2 c$, $\lambda_n / i^p \le c / n \le 1/2$. Using $-\log(1 - x) \le 2x$ on $[0, 1/2]$ and monotone convergence yields
+\[
+\log \EE[e^{\lambda_n Y_n}] = -\sum_{i > n} \log\!\left(1 - \frac{\lambda_n}{i^p}\right) \le 2 \lambda_n \sum_{i > n} i^{-p} \le \frac{2 c}{p - 1} = \frac{1}{2},
+\]
+so $\EE[e^{\lambda_n Y_n}] \le \sqrt{e}$. For $j \ge r$, $P_j \ge r^{-p} G_r / W$ with $G_r = \sum_{i = 1}^r Z_i \sim \operatorname{Gamma}(r, 1)$; applying $e^{-x} \le (s/e)^s x^{-s}$, independence of $(W, G_r)$, and $\EE[W^s] = q/(q - s)$ gives $\ell_j(\lambda_n) \le D n^{-(p - 1)s}$, establishing~\eqref{eq:bAbounds} for $b_n$ and summability since $(p - 1)s > 1$. For $1 \le j < r$, using $P_j \ge Z_1 / W$ with exponent $\delta$ gives $\ell_j(\lambda_n) \le D_0 n^{-(p - 1)\delta}$. Splitting $A_n$ at $r$ proves the second bound in~\eqref{eq:bAbounds} and hence $A_n \to 0$.
+\end{proof}
+
+Call $u \in \U \setminus \{\varnothing\}$ a \emph{record} if $\sigma(u) < \sigma(v)$ for every strict ancestor $v$ of $u$; call the root $\varnothing$ a record as well. An address is \emph{$K$-moderate} if all its entries are at most $K$.
+
+\begin{lemma}[Expected records beyond threshold $K$]\label{lem:records}
+Choose $K \ge \max(r, 2c)$ large enough that $A_n \le 1/2$ for all $n > K$. Then
+\begin{equation}\label{eq:recordbound}
+\EE\bigl[\#\{u \in \U : u_1 > K,\; u \text{ is a record}\}\bigr] \le \exp\!\left(\sum_{n > K} \frac{C b_n}{1 - A_n}\right) - 1 < \infty.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Decompose any address $u = a_1 \cdots a_h$ with $a_1 > K$ at its strict running maxima: let $1 = i_1 < i_2 < \cdots < i_k$ ($i_{k+1} = h + 1$) be the indices where $n_l := a_{i_l}$ sets a new strict maximum, so $K < n_1 < \cdots < n_k$, and every entry between $i_l$ and $i_{l+1}$ is at most $n_l$. The $l$-th segment runs from ancestor $v = u|_{i_l - 1}$ via child $n_l$ to terminal vertex $z = u|_{i_{l+1} - 1}$, traversing $d_l = i_{l+1} - i_l - 1 \ge 0$ intermediate vertices.
+
+If $u$ is a record, then $\sigma(u) < \sigma(v)$. For the final segment ($z = u$), the first $n_k$ hits of $u$ occur before $\sigma(u) < \sigma(v)$; for an earlier segment, $z$ must complete $n_{l+1} > n_l$ hits before giving birth to the line leading to $u$, hence $B(z) + P_{n_l}(z) < \sigma(u) < \sigma(v)$. Subtracting $B(v) + P_{n_l}(v)$ and dropping the factor $1/W_v \le 1$ yields
+\begin{equation}\label{eq:segment}
+\sum_{j = i_l}^{i_{l+1} - 2} P_{a_{j+1}}(u|_j) + P_{n_l}(z) \le \frac{1}{W_v} \sum_{i > n_l} \frac{Z_{v, i}}{i^p} \le \sum_{i > n_l} \frac{Z_{v, i}}{i^p} =: Y_{n_l}(v).
+\end{equation}
+Critically, dropping $1/W_v$ makes the enlarged segment events~\eqref{eq:segment} mutually independent across $l = 1, \dots, k$: the only vertex shared by segments $l$ and $l + 1$ is $z$, where segment $l$ uses $(W_z, Z_{z, 1}, \dots, Z_{z, n_l})$ while segment $l + 1$ uses only $(Z_{z, i})_{i > n_{l+1}}$ and no fitness $W_z$, and $n_l < n_{l+1}$. Within each segment, $Y_{n_l}(v)$ is independent of the left-hand side. Applying exponential Markov's inequality at $\lambda_{n_l}$ and Lemma~\ref{lem:laplace} bounds the probability of~\eqref{eq:segment} by $C b_{n_l} \prod_{j = i_l}^{i_{l+1} - 2} \ell_{a_{j+1}}(\lambda_{n_l})$.
+
+Summing over all internal entries $a_{j+1} \in \{1, \dots, n_l\}$ gives $C b_{n_l} A_{n_l}^{d_l}$, and multiplying across independent segments and summing $d_l \ge 0$ with $d_n^* := C b_n / (1 - A_n)$ yields
+\[
+\sum_{k \ge 1} \sum_{K < n_1 < \cdots < n_k} \prod_{l = 1}^k d_{n_l}^* = \prod_{n > K} (1 + d_n^*) - 1 \le \exp\!\left(\sum_{n > K} d_n^*\right) - 1 < \infty
+\]
+by Lemma~\ref{lem:laplace}.
+\end{proof}
+
+\begin{corollary}[Finitely many records up to every finite time]\label{cor:records}
+If $q(p - 1) > 1$, then almost surely, for every finite $t < \infty$, only finitely many records $u \in \U$ satisfy $B(u) \le t$.
+\end{corollary}
+
+\begin{proof}
+Applying Lemma~\ref{lem:records} to the potential subtree rooted at every deterministic address $v \in \U$ (a countable intersection) shows that each subtree has only finitely many relative records whose first step exceeds $K$. Every record $u \in \U$ with $B(u) \le t$ is either $K$-moderate or splits uniquely into a maximal $K$-moderate prefix $v$ (satisfying $B(v) \le t$) followed by a step exceeding $K$ that is a relative record in $v$'s subtree. By Lemma~\ref{lem:moderate}, only finitely many $K$-moderate addresses satisfy $B(v) \le t$, so the total number of records born by $t$ is finite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $q(p - 1) > 1$]
+Every retained vertex $u$ that is not a record has a strict ancestor (also retained, since retained addresses are ancestry-closed) with a strictly smaller explosion time; descending along the finite ancestral line reaches a retained record with smaller explosion time. Hence $\inf_{u \text{ retained}} \sigma(u) = \inf_{u \text{ retained record}} \sigma(u)$. Every retained record is born before $T < \infty$, so Corollary~\ref{cor:records} implies there are only finitely many retained records. Therefore the infimum is attained at some retained record $u^*$. By Lemma~\ref{lem:infimum}, $\sigma(u^*) = T$, and Lemma~\ref{lem:clockfacts} implies that $u^*$ is the unique vertex with $D_{u^*}(\infty) = \infty$.
+\end{proof}
+
+\section{General degree offsets and the total-degree convention}\label{sec:offset}
+
+Suppose nonroot vertices have attachment weight $w(d + a)^p$ for a fixed offset $a \ge 1$ and the root has offset $a_0 \ge 1$. Replace $j^p$ in~\eqref{eq:personal} by $(j + a - 1)^p$ (and $(j + a_0 - 1)^p$ at the root). Because $\sum_{j > K} (j + a - 1)^{-p} \le \sum_{j > K} j^{-p}$, Lemmas~\ref{lem:coupling}--\ref{lem:infimum} carry over verbatim using the waiting-time lower bound $Z / [W \max(a, a_0)^p]$ in Lemma~\ref{lem:moderate}. For $q(p - 1) \le 1$, the weighted tail sum still satisfies~\eqref{eq:tailslln} with the same leading constant $(p - 1)^{-1}$, and the personal lifetime still has finite negative moments, so Proposition~\ref{prop:nohub} holds unchanged. For $q(p - 1) > 1$, the right-hand tails in~\eqref{eq:segment} remain bounded above by $Y_n$, while every vertex on the left-hand side of~\eqref{eq:segment} is a nonroot vertex satisfying $P_j \ge G_r / [W (r + a - 1)^p]$ ($j \ge r$) and $P_j \ge Z_1 / (W a^p)$ ($j \ge 1$), modifying only the constants $D$ and $D_0$ in Lemma~\ref{lem:laplace}. This establishes the final assertion of Theorem~\ref{thm:main}, including total-degree weights $w(k + 1)^p = w(D + m + 1)^p$ ($a = m + 1, a_0 = 1$).
+
+\section{Exact formulas, finite checks, and open questions}\label{sec:checks}
+
+Two exact computations complement the proof and test model conventions:
+\begin{example}[Exact third-vertex kernel for $m = 2, p = 2$]\label{ex:kernel}
+Fix $W_1 = W_2 = 1$, $m = 2$, and $p = 2$. After vertex $2$ attaches twice to vertex $1$, the received degrees are $(2, 0)$ and weights are $(9, 1)$. With sequential updates, the ordered endpoint pair chosen by vertex $3$ has exact probabilities $\PP((1, 1)) = \frac{9}{10} \cdot \frac{16}{17} = \frac{72}{85}$, $\PP((1, 2)) = \frac{9}{170}$, $\PP((2, 1)) = \frac{9}{130}$, and $\PP((2, 2)) = \frac{2}{65}$ (summing to $1$). By contrast, freezing weights within a batch gives $81/100$ for $(1, 1)$, and the total-degree convention gives initial weights $(9, 9)$ and first-endpoint probability $1/2$.
+\end{example}
+
+\begin{example}[Closed-form inverse moment at $p = 2$]\label{ex:kappa}
+At $p = 2$, the infinite product
+\[
+\EE[e^{-x S}] = \prod_{j \ge 1}\left(1 + \frac{x}{j^2}\right)^{-1} = \frac{\pi\sqrt{x}}{\sinh(\pi\sqrt{x})}
+\]
+holds for all $x > 0$. Substituting into $\EE[S^{-q}] = \Gamma(q)^{-1} \int_0^\infty x^{q - 1} \EE[e^{-xS}]\,\dd x$ and expanding $1/\sinh u = 2 \sum_{k \ge 0} e^{-(2k+1)u}$ yields
+\begin{equation}\label{eq:kappap2}
+\kappa_{2, q} = \EE[S^{-q}] = \frac{4\,\Gamma(2q + 1)\bigl(1 - 2^{-(2q + 1)}\bigr)\zeta(2q + 1)}{\Gamma(q)\,\pi^{2q}},
+\end{equation}
+giving in particular $\kappa_{2, 1/2} = \sqrt{\pi}/2$ and $\kappa_{2, 1} = 7 \zeta(3) / \pi^2 \approx 0.852557$ (Figure~\ref{fig:clocks}).
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_inverse_moment_and_clocks.pdf}
+\caption{Inverse moments and birth-suppression clocks at $p = 2$. (a) Exact curve~\eqref{eq:kappap2} against numerical Mellin integration. (b) First 120 retained endpoint race times for $m \in \{1, 2, 3\}$ and $q = 1$ on shared primitives; dots mark retained birth activations at every $m$-th hit. (c) Mean complete-tail lower bound $\EE R_{m(n-1)+1} = \zeta(2, m(n-1) + 2)$ compared with $1/(2mn)$.}
+\label{fig:clocks}
+\end{figure}
+
+The companion scripts \texttt{explore.py} and \texttt{independent\_audit.py} evaluate the finite-kernel fractions of Example~\ref{ex:kernel}, the closed-form inverse moment~\eqref{eq:kappap2}, the constants in Lemma~\ref{lem:laplace}, primitive-ownership disjointness across all addresses of length $1 \le h \le 6$ with entries in $\{1, 2, 3, 4\}$ (5460 addresses), explicit counterexamples to invalid strengthenings (such as retaining $1/W_v$ in~\eqref{eq:segment} or retaining a partially elapsed clock in~\eqref{eq:residuallower}), and empirical leader trajectories through $n = 10^4$ (Figure~\ref{fig:audit}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_exact_small_n_and_audit.pdf}
+\caption{(a) Exact third-vertex ordered probabilities of Example~\ref{ex:kernel}. (b--d) Empirical leader trajectories ($m = p = 2$; $q \in \{0.6, 1, 2\}$; six seeded runs through $n = 10^4$); finite-horizon persistence near criticality does not contradict the escaping-leader theorem.}
+\label{fig:audit}
+\end{figure}
+
+Several questions remain open beyond Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item \emph{Edge share and leader persistence in the condensation phase.} When $q(p - 1) > 1$, does the unique infinite-degree vertex capture a positive limiting fraction of all edges, and is it eventually the unique degree maximizer?
+\item \emph{Growth rates and batch variants.} Determining exact growth rates of $M_n$ and $L_n$ for $q(p - 1) \le 1$, extending the phase transition to attachment \emph{without replacement} or with frozen weights within each $m$-edge batch, and allowing general slowly varying corrections at the critical line $q(p - 1) = 1$ remain open.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper builds directly on Open Problem~8 in the workshop collection of Aletti et al.~\cite{Aletti2023} (contributed by B.~Lodewijks) and on the explosive branching-process and record-decomposition framework of Iyer and Lodewijks~\cite{IL2023} and Lodewijks~\cite{Lodewijks2026}, explicitly distinguishing those $m = 1$ tree results and methods from the birth-suppression extension to all fixed $m \ge 1$, general offsets, and the resolution of the critical boundary $q(p - 1) = 1$ proved here. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/pareto-transition-superlinear-attachment-fixed-edges}
+archive the LaTeX source files, vector figures, verification outputs, and both standalone Python verification scripts (\texttt{explore.py} and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{Aletti2023,IL2023,Lodewijks2026}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including shared-fitness segment dependence and partially elapsed residual-clock counterexamples), exact-arithmetic Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate strengthenings (such as keeping $1/W_v$ on the right of the segment inequality or claiming positive limiting edge share) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational arithmetic (tolerance $0$) across 5460 address primitive-ownership cases (lengths $1 \le h \le 6$, entries in $\{1, 2, 3, 4\}$) and finite kernel checks alongside high-precision Mellin quadrature (tolerance $10^{-10}$) and seeded exponential-race / leader-trajectory runs for $m \in \{1, 2, 3\}$ and $n \le 10000$, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper and where each symbol is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$m, p, q, a, a_0$ & Fixed edge count, reinforcement exponent, Pareto exponent, degree offsets & Section~\ref{sec:intro} \\
+$W_v, D_v(n), D_v(\infty)$ & Vertex fitness, received degree at size $n$, limiting received degree & Section~\ref{sec:intro} \\
+$M_n, L_n$ & Maximum received degree $\max_{v \le n} D_v(n)$ and maximizing label & Theorem~\ref{thm:main} \\
+$\U, Z_{u, j}, X_{u, j}$ & Potential address tree, unit exponential clocks, fitness-scaled increments & Section~\ref{sec:embedding} \\
+$P_j(u), P(u), B(u), \sigma(u)$ & Partial hit sum, personal lifetime, potential birth time, explosion time & Section~\ref{sec:embedding} \\
+$t_r, T, H$ & $r$-th retained event time, accumulation time $\lim_r t_r$, infimum of $\sigma(u)$ & Sections~\ref{sec:embedding}--\ref{sec:universal} \\
+$\phi(\lambda), \tau_K, U_K, \mu_K$ & $\EE e^{-\lambda Z/W}$, degree-$K$ hitting time and vertex, tail $\sum_{j > K} j^{-p}$ & Section~\ref{sec:universal} \\
+$R_N, S, L, F(t), \kappa_{p, q}$ & Weighted tail sum, unweighted lifetime, $S/W$, CDF, $\EE[S^{-q}]$ & Section~\ref{sec:nostar} \\
+$Y_n, \ell_j, \lambda_n, b_n, A_n$ & Unweighted clock tail, Laplace transform, rate $c n^{p-1}$, record bounds & Section~\ref{sec:star} \\
+$s, r, c, C, D, D_0, d_n^*$ & Segment-method exponents and explicit record constants & Section~\ref{sec:star} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Aletti2023}
+G. Aletti et al.,
+\emph{Open problems in stochastic reinforcement models},
+MATRIX workshop collection (2023), Section 3.1, Open Problem 8.
+
+\bibitem{IL2023}
+T. Iyer and B. Lodewijks,
+\emph{On the structure of genealogical trees associated with explosive Crump--Mode--Jagers branching processes},
+arXiv:2311.14664, 2023.
+
+\bibitem{Lodewijks2026}
+B. Lodewijks,
+\emph{A star is born: explosive Crump--Mode--Jagers branching processes},
+J. Appl. Probab. 63 (2026), no. 3, 1244--1262, doi:10.1017/jpr.2026.10078.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
