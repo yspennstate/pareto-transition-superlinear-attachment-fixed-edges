@@ -1,6 +1,6 @@
 # The Pareto transition for sequential superlinear attachment with fixed edge count
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 For sequential superlinear preferential attachment with replacement, immediate degree updates, fixed out-degree $m \ge 1$, attachment weights $w(d + 1)^p$ ($p > 1$), and independent Pareto fitnesses $\mathbb{P}(W > x) = x^{-q}$ ($x \ge 1, q > 0$), we prove that almost surely:
